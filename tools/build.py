@@ -100,12 +100,12 @@ for c in courses:
 <h3 class="next">Next step</h3><p><a href="/courses/{n['slug']}/">{e(n['title'])}</a>: {e(n['short'][0].lower() + n['short'][1:])}</p></div>
 </div></div></section>
 <section class="band"><div class="in">
-<h2>Led by a retired Navy captain</h2>
+<h2>Led by a retired Navy Captain</h2>
 <p class="intro">Frank Miller founded {NAME} in Kennesaw, Georgia, after 27 years in the Navy. He is certified as an instructor by the NRA and the USCCA. Questions about this course? Call <a href="tel:+16197968847">619-796-8847</a>.</p>
 </div></section>"""
     where = "Kennesaw, GA" if c["slug"] != "long-range-shooting" else "1,000 yard range"
     page(f"/courses/{c['slug']}/", f"{c['title']} | {where} | KDA",
-         f"{c['short']} ${c['price']}. Taught by {NAME} of Kennesaw, Georgia, founded by a retired Navy captain.",
+         f"{c['short']} ${c['price']}. Taught by {NAME} of Kennesaw, Georgia, founded by a retired Navy Captain.",
          [course_data(c), crumbs(("Home", SITE + "/"), ("Courses", SITE + "/courses/"), (c["name"], url(c)))], body)
 
 rows = "".join(f"""<li><a href="/courses/{c['slug']}/"><h2>{e(c['title'])}</h2><p>{e(c['short'])}</p></a><b>${c['price']}</b></li>""" for c in courses)
