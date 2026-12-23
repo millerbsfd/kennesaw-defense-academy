@@ -1,0 +1,12 @@
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    # Keeps search engines away while kennesaw-defense.com is still the live site.
+    # Remove this line on launch day.
+    X-Robots-Tag = "noindex"
