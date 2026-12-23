@@ -1,5 +1,6 @@
 [build]
-  publish = "."
+  command = "sh tools/netlify.sh"
+  publish = "public"
 
 [[headers]]
   for = "/*"
@@ -7,6 +8,8 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
-    # Keeps search engines away while kennesaw-defense.com is still the live site.
-    # Remove this line on launch day.
-    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/archivo.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,7 +1,8 @@
 # Kennesaw Defense Academy website
 
-A plain HTML site, no build step. `index.html` holds the text, courses and prices; `style.css` the look; `site.js` the course arrows and request form.
+A plain HTML site, hosted on Netlify from the `public` folder.
 
-- **Hosting:** Netlify publishes the repository root. Settings are in `netlify.toml`.
+- **Front page:** `public/index.html`. Look: `public/style.css`. Course arrows and request form: `public/site.js`.
+- **Course pages:** edit `tools/courses.json`, then run `python3 tools/build.py`. It writes the pages, the sitemap and the forwards from the old Wix addresses. Change prices on the front page too; the script stops if they differ.
 - **Requests:** the form uses Netlify Forms, under the name `training-request`. Form detection must be on, and an email notification must be set in Netlify.
-- **Launch day:** remove the `X-Robots-Tag` line in `netlify.toml` so search engines can list the site.
+- **Search engines:** the site stays hidden while it is on a `netlify.app` address. Once the real domain is the primary domain in Netlify, the next deploy opens it to search engines by itself.
